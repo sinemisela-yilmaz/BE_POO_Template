@@ -13,17 +13,16 @@
 //   // put your main code here, to run repeatedly:
 //   myApplication.run();
 // }
-
-#define LED LED_BUILTIN
+#include <Arduino.h>
+#include "WebServer.h"
 
 void setup() {
-    pinMode(LED, OUTPUT);
+    Serial.begin(115200);
+    WebServer_Init();
 }
 
 void loop() {
-    digitalWrite(LED, LOW);  // Allumer la LED
-    delay(1000);
-
-    digitalWrite(LED, HIGH); // Éteindre la LED
-    delay(1000);
+    WebServer_Update();
 }
+
+
